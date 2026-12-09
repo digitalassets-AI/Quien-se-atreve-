@@ -61,7 +61,7 @@ ejecuta `GH_TOKEN=... python3 tools/copy_apk.py` y haz commit del archivo.
 
 1. Entra a **[Releases](https://github.com/digitalassets-AI/Quien-se-atreve-/releases/latest)**
    desde el teléfono.
-2. Descarga el archivo `quien-se-atreve-v1.1.2.apk`.
+2. Descarga el archivo `quien-se-atreve-v1.1.3.apk`.
 3. Ábrelo desde la notificación o desde **Archivos → Descargas**.
 4. Si Android lo solicita, permite **instalar apps desconocidas** para el
    navegador o el administrador de archivos que estés usando.
@@ -344,8 +344,8 @@ instalación limpia o un cambio de `appId`.
 
    ```bash
    git add .
-   git commit -m "release: preparar 1.1.2"
-   git tag -a v1.1.2 -m "Versión 1.1.2"
+   git commit -m "release: preparar 1.1.3"
+   git tag -a v1.1.3 -m "Versión 1.1.3"
    git push origin main --tags
    ```
 
@@ -363,7 +363,7 @@ instalación limpia o un cambio de `appId`.
    El push vuelve a desplegar GitHub Pages con el APK nuevo.
 
 El `versionCode` se calcula a partir del tag: `v1.1.0 → 10100`,
-`v1.1.1 → 10101`, `v1.1.2 → 10102`, `v1.2.0 → 10200`. Debe ser siempre mayor
+`v1.1.1 → 10101`, `v1.1.2 → 10102`, `v1.1.3 → 10103`, `v1.2.0 → 10200`. Debe ser siempre mayor
 que el anterior.
 
 También puedes ejecutar el workflow manualmente desde **Actions → Android APK →

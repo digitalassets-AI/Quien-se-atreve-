@@ -19,7 +19,7 @@ el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
   se sirve desde GitHub Pages, sin depender de la API de GitHub en tiempo de
   ejecución.
 
-## [1.1.2] - 2026-12-09
+## [1.1.3] - 2026-12-09
 
 ### Corregido
 
