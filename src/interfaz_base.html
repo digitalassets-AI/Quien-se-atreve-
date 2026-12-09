@@ -282,6 +282,69 @@
   }
   .game-mode-switch button:active { transform:scale(0.95); }
 
+  .spice-meter {
+    --heat-color:#55d8ff;
+    width:min(94%, 380px); min-height:78px; display:flex; align-items:center; gap:14px;
+    padding:10px 16px; border-radius:20px;
+    background:linear-gradient(120deg,rgba(34,5,48,.92),rgba(15,4,28,.78));
+    border:1px solid color-mix(in srgb, var(--heat-color) 65%, transparent);
+    box-shadow:0 8px 28px rgba(0,0,0,.26), 0 0 18px color-mix(in srgb, var(--heat-color) 28%, transparent);
+    backdrop-filter:blur(10px); transition:border-color .3s, box-shadow .3s, transform .3s;
+  }
+  .spice-meter[data-level="1"], .spice-result[data-level="1"] { --heat-color:#55d8ff; }
+  .spice-meter[data-level="2"], .spice-result[data-level="2"] { --heat-color:#45e0b1; }
+  .spice-meter[data-level="3"], .spice-result[data-level="3"] { --heat-color:#ffd34e; }
+  .spice-meter[data-level="4"], .spice-result[data-level="4"] { --heat-color:#ff8b35; }
+  .spice-meter[data-level="5"], .spice-result[data-level="5"] { --heat-color:#ff426d; }
+  .thermometer {
+    position:relative; flex:0 0 16px; width:16px; height:42px; margin:0 5px 0 2px;
+    border:2px solid rgba(255,255,255,0.72); border-radius:999px 999px 999px 999px;
+    background:rgba(255,255,255,0.10); overflow:visible;
+  }
+  .thermometer::after {
+    content:""; position:absolute; width:20px; height:20px; left:50%; bottom:-6px;
+    transform:translateX(-50%); border:2px solid rgba(255,255,255,0.78); border-radius:50%;
+    background:var(--heat-color); box-shadow:0 0 12px color-mix(in srgb, var(--heat-color) 65%, transparent);
+  }
+  .thermometer-fill {
+    position:absolute; z-index:1; left:3px; right:3px; bottom:4px; height:18%;
+    border-radius:999px; background:var(--heat-color); transition:height .35s ease, background .35s ease;
+  }
+  .spice-meter.is-spinning .thermometer-fill { animation:spiceWave .72s ease-in-out infinite alternate; }
+  .spice-meter.is-spinning .thermometer::after { animation:spiceGlow .72s ease-in-out infinite alternate; }
+  .spice-meter.is-spinning { animation:spiceSuspense .9s ease-in-out infinite alternate; }
+  @keyframes spiceWave { from{height:18%;} to{height:84%;} }
+  @keyframes spiceGlow { from{filter:brightness(.95); transform:translateX(-50%) scale(.96);} to{filter:brightness(1.25); transform:translateX(-50%) scale(1.08);} }
+  @keyframes spiceSuspense { from{transform:scale(1); box-shadow:0 8px 28px rgba(0,0,0,.26),0 0 12px color-mix(in srgb,var(--heat-color) 28%,transparent);} to{transform:scale(1.025); box-shadow:0 10px 32px rgba(0,0,0,.3),0 0 26px color-mix(in srgb,var(--heat-color) 55%,transparent);} }
+  @media (prefers-reduced-motion:reduce) {
+    .spice-meter.is-spinning, .spice-meter.is-spinning .thermometer-fill, .spice-meter.is-spinning .thermometer::after { animation:none; }
+    .thermometer-fill, .spice-meter, .spice-result { transition:none; }
+  }
+  .thermometer { flex-basis:22px; width:22px; height:56px; margin:0 7px 0 3px; }
+  .thermometer::after { width:25px; height:25px; bottom:-7px; }
+  .spice-meter.is-spinning .thermometer-fill { animation-name:spiceWaveBig; }
+  @keyframes spiceWaveBig { from{height:16%;} to{height:86%;} }
+  .spice-copy { flex:1; min-width:0; text-align:left; }
+  .spice-heading { display:block; font-size:clamp(.74rem, 2.8vw, .92rem); font-weight:1000; letter-spacing:.1em; opacity:.9; }
+  .spice-status { display:block; margin-top:4px; color:var(--heat-color); font-size:clamp(.9rem, 3.4vw, 1.12rem); font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:color .25s; }
+  .spice-reading { min-width:56px; color:var(--heat-color); font-size:clamp(1.05rem, 4vw, 1.35rem); font-weight:1000; text-align:right; transition:color .25s; }
+  .spice-result {
+    --heat-color:#55d8ff;
+    display:flex; align-items:center; gap:10px; margin:var(--space-sm) 0;
+    padding:9px 12px; border:1px solid color-mix(in srgb, var(--heat-color) 60%, transparent);
+    border-radius:var(--radius-md); background:color-mix(in srgb, var(--heat-color) 13%, transparent);
+    box-shadow:0 0 18px color-mix(in srgb, var(--heat-color) 20%, transparent);
+    text-align:left; transition:background .3s, border-color .3s, box-shadow .3s;
+  }
+  .spice-result-icon { font-size:2rem; filter:drop-shadow(0 0 10px var(--heat-color)); }
+  .spice-result-copy { flex:1; min-width:0; }
+  .spice-result-copy strong, .spice-result-copy span { display:block; }
+  .spice-result-copy strong { color:var(--heat-color); font-size:clamp(.95rem, 3.5vw, 1.1rem); text-transform:uppercase; letter-spacing:.05em; }
+  .spice-result-copy span { margin-top:2px; font-size:var(--fs-sm); opacity:.86; }
+  .spice-dots { display:flex; gap:4px; margin-top:6px; }
+  .spice-dots i { display:block; width:18px; height:4px; border-radius:9px; background:rgba(255,255,255,.18); }
+  .spice-dots i.active { background:var(--heat-color); box-shadow:0 0 8px var(--heat-color); }
+
   .modal { position:fixed; inset:0; background:rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; z-index:100; opacity:0; pointer-events:none; transition:opacity .3s; padding:var(--space-md); overflow-y:auto; }
   .modal.show { opacity:1; pointer-events:auto; }
   .modal-content {
@@ -515,6 +578,14 @@
     <button class="spin-btn" id="spinBtn" onclick="spinBottle()">¡GIRAR!</button>
   </div>
   <div class="game-bottom">
+    <div class="spice-meter" id="spiceMeter" data-level="1" role="meter" aria-label="Nivel de picante" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+      <div class="thermometer" aria-hidden="true"><div class="thermometer-fill" id="spiceMeterFill"></div></div>
+      <div class="spice-copy">
+        <span class="spice-heading" id="spiceMeterHeading">🔥 NIVEL DE PICANTE</span>
+        <span class="spice-status" id="spiceMeterStatus">Gira para medir</span>
+      </div>
+      <strong class="spice-reading" id="spiceMeterReading">—/5</strong>
+    </div>
     <div class="game-mode-switch" id="gameModeSwitch" role="group" aria-label="Cambiar tipo de contenido">
       <button type="button" data-mode="questions" onclick="setGameMode('questions')">💬 Preguntas</button>
       <button type="button" data-mode="actions" onclick="setGameMode('actions')">🔥 Retos</button>
@@ -532,6 +603,14 @@
     <div class="target" id="resultTarget">-</div>
     <div id="contentTypeBadge"></div>
     <div class="challenge" id="resultChallenge">-</div>
+    <div class="spice-result" id="resultSpice" data-level="1" aria-live="polite">
+      <span class="spice-result-icon" aria-hidden="true">🌡️</span>
+      <div class="spice-result-copy">
+        <strong id="resultSpiceName">Suave</strong>
+        <span id="resultSpiceDescription">Nivel de picante: 1 de 5</span>
+        <div class="spice-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
     <div class="skips-info">
       <span>🥃 Saltos restantes:</span>
       <span class="skips-count" id="skipsCount">2/2</span>
@@ -621,6 +700,7 @@ let currentRotation = 0;
 let currentTargetIndex = -1;
 let currentChallenge = '';
 let currentChallengeType = '';
+let currentSpiceLevel = 1;
 
 // ============================================================
 // 🧭 NAVEGACIÓN
@@ -629,6 +709,44 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.getElementById(id).scrollTop = 0;
+}
+
+// Clasifica el tono del texto sin cambiar ni eliminar preguntas o retos.
+const SPICE_LEVELS = [
+  { name:'Suave', description:'Tranquila y ligera' },
+  { name:'Coqueta', description:'Un poco atrevida' },
+  { name:'Atrevida', description:'Sube la temperatura' },
+  { name:'Muy picante', description:'Bastante intensa' },
+  { name:'Fuego', description:'La más subida de tono' }
+];
+function classifySpice(text) {
+  const value = String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const has = pattern => pattern.test(value);
+  if (has(/\b(sexo|sexual|orgasmo|masturb\w*|trio|penetr\w*|sexo oral|desnud\w*|nudes?|fotos? intimas?|eyacul\w*|pene|vagina|pechos|senos)\b/)) return 5;
+  if (has(/\b(fantasia|erotic\w*|placer|excita\w*|fetiche\w*|juguete sexual|lenceria|gemir|atad\w*|vendad\w*|morbo|cochin\w*|guarr\w*|intimidad)\b/)) return 4;
+  if (has(/\b(besar\w*|beso|besaria|atractiv\w*|gusta.*cuerpo|parte del cuerpo|cuerpo|caricia\w*|sensual\w*|noche con|provoc\w*|atrevid\w*|masaje|coquet\w*|ligar)\b/)) return 3;
+  if (has(/\b(cita|crush|gust\w*|enamor\w*|romantic\w*|pareja|mano|abrazo\w*|coquete\w*)\b/)) return 2;
+  return /(?:^|_)hot$/.test(currentSubcategory) || currentSubcategory.endsWith('_hot') || currentSubcategory === 'universidad_hot' ? 2 : 1;
+}
+function updateSpiceMeter(level, spinning = false) {
+  currentSpiceLevel = Math.max(1, Math.min(5, Number(level) || 1));
+  const meter = document.getElementById('spiceMeter');
+  if (!meter) return;
+  const info = SPICE_LEVELS[currentSpiceLevel - 1];
+  meter.classList.toggle('is-spinning', spinning);
+  meter.dataset.level = spinning ? '3' : String(currentSpiceLevel);
+  document.getElementById('spiceMeterFill').style.height = `${18 + (currentSpiceLevel - 1) * 16.5}%`;
+  meter.setAttribute('aria-valuenow', String(currentSpiceLevel));
+  meter.setAttribute('aria-valuetext', spinning ? 'Midiendo nivel de picante' : `${info.name}, nivel ${currentSpiceLevel} de 5`);
+  document.getElementById('spiceMeterHeading').textContent = spinning ? '🔥 MIDIENDO NIVEL DE' : '🔥 NIVEL DE PICANTE';
+  document.getElementById('spiceMeterStatus').textContent = spinning ? '¿Qué tan picante será?' : info.name;
+  document.getElementById('spiceMeterReading').textContent = spinning ? '???' : `${currentSpiceLevel}/5`;
+
+  const result = document.getElementById('resultSpice');
+  result.dataset.level = String(currentSpiceLevel);
+  document.getElementById('resultSpiceName').textContent = `🌶️ ${info.name}`;
+  document.getElementById('resultSpiceDescription').textContent = `${info.description} · Nivel ${currentSpiceLevel} de 5`;
+  result.querySelectorAll('.spice-dots i').forEach((dot, index) => dot.classList.toggle('active', index < currentSpiceLevel));
 }
 
 // ============================================================
@@ -833,6 +951,7 @@ function startGame() {
   updateModeLabel();
   updateGameModeUI();
   renderCircle();
+  updateSpiceMeter(1, false);
   show('gameScreen');
   vibrate([30,50,30]);
   
@@ -876,6 +995,7 @@ function renderCircle() {
 function spinBottle() {
   if (isSpinning) return;
   isSpinning = true;
+  updateSpiceMeter(currentSpiceLevel, true);
   document.getElementById('spinBtn').classList.add('hidden');
   document.querySelectorAll('.player-spot').forEach(s=>s.classList.remove('selected'));
 
@@ -1197,12 +1317,15 @@ function showResult(idx) {
   const player = players[idx];
   const pick = getChallengePool();
   if (!pick) {
+    updateSpiceMeter(currentSpiceLevel, false);
     alert('🎉 Ya viste todas las preguntas y retos de este nodo.\n\nElige otro nodo para seguir jugando. Nada se repetirá.');
     show('subcategoryScreen');
     return;
   }
   const { item, type } = pick;
-  currentChallenge = anotarTexto(resolveChallenge(item, player.gender));
+  const resolvedChallenge = resolveChallenge(item, player.gender);
+  updateSpiceMeter(classifySpice(resolvedChallenge), false);
+  currentChallenge = anotarTexto(resolvedChallenge);
   currentChallengeType = type;
   
   const emojis = { amigos:'👯', pareja:'💑', universidad:'🎓' };
