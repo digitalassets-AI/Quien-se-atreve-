@@ -19,6 +19,15 @@ el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
   se sirve desde GitHub Pages, sin depender de la API de GitHub en tiempo de
   ejecución.
 
+## [1.1.2] - 2026-12-09
+
+### Corregido
+
+- Ajustado el flujo de términos en pantallas de celular para que la casilla y el
+  botón «Aceptar y continuar» queden accesibles. Se conserva la aceptación
+  explícita.
+- Actualizada la versión web incluida en la aplicación Android.
+
 ## [1.1.1] - 2026-11-09
 
 ### Cambiado
