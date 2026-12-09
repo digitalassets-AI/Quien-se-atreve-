@@ -1,5 +1,5 @@
 /* Service worker de ¿Quién se atreve? — app shell offline. */
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const CACHE = `quien-se-atreve-${VERSION}`;
 const APP_SHELL = [
   "./",
